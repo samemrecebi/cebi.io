@@ -1,21 +1,5 @@
 {
   "nodes": {
-    "hugo-theme-hello-friend-ng": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1763476040,
-        "narHash": "sha256-OPJHddyPEZVErrudy2olsm5lRyA7M+jzpKefRdfwPuA=",
-        "owner": "rhazdon",
-        "repo": "hugo-theme-hello-friend-ng",
-        "rev": "1a0a16f39c40b8f282f55d0ae988fe4234a432da",
-        "type": "github"
-      },
-      "original": {
-        "owner": "rhazdon",
-        "repo": "hugo-theme-hello-friend-ng",
-        "type": "github"
-      }
-    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1793110635,
@@ -34,7 +18,6 @@
     },
     "root": {
       "inputs": {
-        "hugo-theme-hello-friend-ng": "hugo-theme-hello-friend-ng",
         "nixpkgs": "nixpkgs",
         "utils": "utils"
       }

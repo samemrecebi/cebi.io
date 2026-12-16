@@ -1,19 +1,21 @@
 rssLimit = 20
-copyright = "2026 Emre Çebi All rights reserved"
+copyright = "2022 - 2026 Emre Çebi"
 baseURL = "https://cebi.io/"
-languageCode = "en-us"
+locale = "en-us"
 defaultContentLanguage = "en"
 title = "Emre Çebi"
-theme = "hello-friend-ng"
+theme = "proportional-web-hugo"
 
 enableRobotsTXT = true
 
 [taxonomies]
 tag = "tags"
-category = "blog"
+category = "categories"
 series = "series"
 
 [markup]
+[markup.highlight]
+noClasses = false
 [markup.goldmark]
 [markup.goldmark.renderer]
 unsafe = true
@@ -30,39 +32,54 @@ dateformShort = "Jan 2"
 dateformNum = "2006-01-02"
 dateformNumTime = "2006-01-02 15:04"
 
-enableSharingButtons = true
-customCSS = ["/custom.css"]
 
 description = "My personal blog talking about software and software opinions"
 keywords = "homepage, blog, nix, dotfiles, devops, linux"
 images = []
 
 math = true
+favicon = "favicon.svg"
+[params.robots]
+# Disallowed in robots.txt. Polite crawlers honour this; it is not enforcement.
+blockAgents = [
+  "GPTBot", "ChatGPT-User", "OAI-SearchBot",
+  "ClaudeBot", "Claude-User", "Claude-SearchBot", "anthropic-ai",
+  "Google-Extended", "Applebot-Extended",
+  "PerplexityBot", "Perplexity-User",
+  "CCBot", "Bytespider", "Amazonbot", "meta-externalagent", "FacebookBot",
+  "cohere-ai", "MistralAI-User", "Diffbot", "Timpibot", "ImagesiftBot", "omgili",
+]
+
+[params.license]
+name = "CC BY-SA 4.0"
+url = "https://creativecommons.org/licenses/by-sa/4.0/"
+
 [params.author]
 name = "Emre Çebi"
-[params.logo]
-logoMark = "hello@cebi.io"
-logoText = ">"
-logoHomeLink = "/"
-[params.footer]
-rss = true
-copyright = true
-author = true
+[[params.social]]
+name = "matrix"
+url = "https://matrix.to/#/@samemrecebi:vivius.io"
+[[params.social]]
+name = "mastodon"
+url = "https://mastodon.social/@samemrecebi"
+[[params.social]]
+name = "linkedin"
+url = "https://linkedin.com/in/samemrecebi"
+[[params.social]]
+name = "linkhut"
+url = "https://ln.ht/~samemrecebi"
+[[params.social]]
+name = "email"
+url = "mailto:emre@cebi.io"
+[[params.social]]
+name = "codeberg"
+url = "https://codeberg.org/samemrecebi"
 [[params.social]]
 name = "sourcehut"
 url = "https://git.sr.ht/~samemrecebi"
 [[params.social]]
 name = "github"
 url = "https://github.com/samemrecebi"
-[[params.social]]
-name = "linkedin"
-url = "https://linkedin.com/in/samemrecebi"
-[[params.social]]
-name = "mastodon"
-url = "https://mastodon.social/@samemrecebi"
-[[params.social]]
-name = "repec"
-url = "https://ln.ht/~samemrecebi"
 
 [permalinks]
 posts = "/posts/:year/:month/:title/"

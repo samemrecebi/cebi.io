@@ -1,0 +1,15 @@
+{{- /* Links to neighbouring posts. Note: in Hugo, .NextInSection is the newer post. */}}
+{{- if and .IsPage (eq .Section "posts") }}
+{{- $older := .PrevInSection }}
+{{- $newer := .NextInSection }}
+{{- if or $older $newer }}
+<nav class="post-nav" aria-label="More posts">
+  {{- with $older }}
+  <a class="prev" href="{{ .RelPermalink }}" rel="prev"><span class="label">← Older</span>{{ .LinkTitle }}</a>
+  {{- end }}
+  {{- with $newer }}
+  <a class="next" href="{{ .RelPermalink }}" rel="next"><span class="label">Newer →</span>{{ .LinkTitle }}</a>
+  {{- end }}
+</nav>
+{{- end }}
+{{- end }}

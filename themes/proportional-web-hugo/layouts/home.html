@@ -1,0 +1,30 @@
+{{ define "main" }}
+{{- /* Text and options come from content/_index.md; see that file. */}}
+<header>
+  <h1 class="title">{{ .Params.heading | default site.Title }}</h1>
+  {{- with .Params.subtitle | default site.Params.description }}
+  <p class="subtitle">{{ . }}</p>
+  {{- end }}
+  {{- if ne .Params.showSocials false }}
+  {{ partial "social.html" (dict "class" "social-home") }}
+  {{- end }}
+</header>
+{{ .Content }}
+{{- $posts := where site.RegularPages "Section" "posts" }}
+{{- with first (.Params.recentPosts | default site.Params.recentPosts | default 10) $posts }}
+<section>
+  <h1>{{ $.Params.recentHeading | default "Recent writing" }}</h1>
+  <ul class="post-list full-date">
+    {{- range . }}
+    <li>
+      <time datetime="{{ .Date | time.Format "2006-01-02" }}">{{ .Date | time.Format (site.Params.dateform | default "Jan 2, 2006") }}</time>
+      <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
+    </li>
+    {{- end }}
+  </ul>
+  {{- if gt (len $posts) (len .) }}
+  <p><a href="{{ "posts/" | relURL }}">All posts →</a></p>
+  {{- end }}
+</section>
+{{- end }}
+{{ end }}

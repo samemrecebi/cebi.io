@@ -1,0 +1,10 @@
+{{- /*
+Renders the terms of one taxonomy assigned to a page.
+@example: {{ partial "terms.html" (dict "taxonomy" "tags" "page" .) }}
+*/}}
+{{- with .page.GetTerms .taxonomy }}
+<p class="terms">
+  <span class="canonical-name">{{ (index . 0).Parent.LinkTitle }}</span>
+  {{ range $i, $t := . }}{{ if $i }}, {{ end }}<a href="{{ $t.RelPermalink }}">{{ $t.LinkTitle }}</a>{{ end }}
+</p>
+{{- end }}

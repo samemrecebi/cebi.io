@@ -1,0 +1,25 @@
+{{- /*
+For each series the page belongs to, shows "Part N of M" with the full list,
+oldest first. Series with a single post are not shown.
+*/}}
+{{- $page := . }}
+{{- range .GetTerms "series" }}
+  {{- $pages := .Pages.ByDate }}
+  {{- if gt (len $pages) 1 }}
+    {{- $position := 0 }}
+    {{- range $i, $p := $pages }}
+      {{- if eq $p.RelPermalink $page.RelPermalink }}{{ $position = add $i 1 }}{{ end }}
+    {{- end }}
+<details class="series">
+  <summary>Part {{ $position }} of {{ len $pages }} in the series <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></summary>
+  <ol>
+    {{- range $pages }}
+    <li>
+      {{- if eq .RelPermalink $page.RelPermalink }}<span aria-current="page">{{ .LinkTitle }}</span>
+      {{- else }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end -}}
+    </li>
+    {{- end }}
+  </ol>
+</details>
+  {{- end }}
+{{- end }}

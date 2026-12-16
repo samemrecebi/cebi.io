@@ -1,0 +1,10 @@
+{{- /*
+A side note. On wide screens it sits in the right margin next to the
+preceding paragraph; on narrow screens it flows inline.
+
+@example:
+  Some paragraph.
+
+  {{< aside >}}A note about *that* paragraph.{{< /aside >}}
+*/ -}}
+<aside>{{ .Inner | strings.TrimSpace | .Page.RenderString }}</aside>

@@ -1,0 +1,11 @@
+{{- /*
+Links from site.Params.social ([[params.social]] name/url entries in hugo.toml).
+@context {string} class Extra class for the wrapper.
+*/}}
+{{- with site.Params.social }}
+<ul class="social {{ $.class }}">
+  {{- range . }}
+  <li><a href="{{ .url }}" rel="me">{{ .name }}</a></li>
+  {{- end }}
+</ul>
+{{- end }}

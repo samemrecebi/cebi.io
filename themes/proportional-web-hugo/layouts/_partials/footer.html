@@ -1,0 +1,8 @@
+<footer class="site-footer">
+  {{ partial "social.html" (dict "class" "social-footer") }}
+  <p>
+    {{- with site.Copyright }}© {{ . }}{{ end }}
+    {{- with site.Params.license }} · Content licensed under <a href="{{ .url }}" rel="license">{{ .name }}</a>{{ end }}
+    {{- with site.Home.OutputFormats.Get "rss" }} · <a href="{{ .RelPermalink }}">RSS</a>{{ end }}
+  </p>
+</footer>

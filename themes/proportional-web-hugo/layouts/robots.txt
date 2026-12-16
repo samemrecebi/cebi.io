@@ -1,0 +1,16 @@
+{{- /*
+robots.txt. Crawlers listed in params.robots.blockAgents are disallowed
+everywhere; everything else may crawl the whole site.
+*/ -}}
+{{- with site.Params.robots.blockAgents }}
+# Crawlers that collect content for AI training or AI answers.
+{{- range . }}
+User-agent: {{ . }}
+{{- end }}
+Disallow: /
+
+{{ end -}}
+User-agent: *
+Disallow:
+
+Sitemap: {{ "sitemap.xml" | absURL }}

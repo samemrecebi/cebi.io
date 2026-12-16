@@ -1,13 +1,9 @@
 {
-  description = "Personal website for Chris Portela";
+  description = "Personal website for Emre Cebi";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     utils.url = "github:numtide/flake-utils";
-    hugo-theme-hello-friend-ng = {
-      url = "github:rhazdon/hugo-theme-hello-friend-ng";
-      flake = false;
-    };
   };
 
   outputs =
@@ -41,8 +37,6 @@
               prettier
             ];
             buildPhase = ''
-              mkdir -p themes
-              ln -s ${inputs.hugo-theme-hello-friend-ng} themes/hello-friend-ng
               ${pkgs.hugo}/bin/hugo build
               ${pkgs.prettier}/bin/prettier -w public '!**/*.{js,css}'
             '';
@@ -62,10 +56,6 @@
               hugo
               marksman
             ];
-            shellHook = ''
-              mkdir -p themes
-              ln -snf "${inputs.hugo-theme-hello-friend-ng}" themes/hello-friend-ng
-            '';
           };
 
         }

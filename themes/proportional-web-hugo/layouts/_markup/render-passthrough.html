@@ -1,0 +1,10 @@
+{{- /* Server-side KaTeX for $$…$$, \[…\] and \(…\) (see markup.goldmark.extensions.passthrough). */ -}}
+{{- $opts := dict "output" "htmlAndMathml" "displayMode" (eq .Type "block") }}
+{{- with try (transform.ToMath .Inner $opts) }}
+  {{- with .Err }}
+    {{- errorf "Unable to render math %q in %s: %s" $.Inner $.Page.String . }}
+  {{- else }}
+    {{- .Value }}
+    {{- $.Page.Store.Set "hasMath" true }}
+  {{- end }}
+{{- end -}}

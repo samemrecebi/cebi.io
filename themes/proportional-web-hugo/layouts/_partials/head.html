@@ -1,0 +1,41 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ printf "%s | %s" .Title site.Title }}{{ end }}</title>
+<meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ with .Summary }}{{ . | plainify | truncate 160 }}{{ else }}{{ site.Params.description }}{{ end }}{{ end }}">
+{{- with or .Keywords site.Params.keywords }}
+<meta name="keywords" content="{{ if reflect.IsSlice . }}{{ delimit . ", " }}{{ else }}{{ . }}{{ end }}">
+{{- end }}
+{{- with site.Params.author.name }}
+<meta name="author" content="{{ . }}">
+{{- end }}
+{{- with site.Params.license }}
+<link rel="license" href="{{ .url }}">
+{{- end }}
+<link rel="canonical" href="{{ .Permalink }}">
+{{- with .OutputFormats.Get "rss" }}
+<link rel="alternate" type="application/rss+xml" href="{{ .RelPermalink }}" title="{{ site.Title }}">
+{{- end }}
+{{- with site.Params.favicon }}
+<link rel="icon" href="{{ . | relURL }}"{{ if strings.HasSuffix . ".svg" }} type="image/svg+xml"{{ end }}>
+{{- end }}
+{{ partial "opengraph.html" . }}
+{{ partial "twitter_cards.html" . }}
+
+{{- /* Self-hosted fonts (assets/css/fonts.css). Preload the body text face. */}}
+<link rel="preload" href="{{ "fonts/alegreya-400-900-normal-latin.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+{{- /* Not bundled with css.Build, which would try to resolve the url()s in assets/. */}}
+{{- with resources.Get "css/fonts.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous">
+{{- end }}
+{{ partialCached "head/css.html" . }}
+{{ partialCached "head/js.html" . }}
+
+{{- /* Rendering .Content first lets the passthrough hook flag pages that use math. */}}
+{{- $noop := .WordCount }}
+{{- if .Store.Get "hasMath" }}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css" crossorigin="anonymous">
+{{- end }}
+
+{{- if templates.Exists "_partials/hooks/head-end.html" }}
+{{ partial "hooks/head-end.html" . }}
+{{- end }}

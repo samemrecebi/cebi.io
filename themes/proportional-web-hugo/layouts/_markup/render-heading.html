@@ -1,0 +1,4 @@
+{{- /* Headings in content get a § link so readers can link to a section. */ -}}
+<h{{ .Level }} id="{{ .Anchor }}"
+  {{- range $k, $v := .Attributes }}{{ if ne $k "id" }}{{ printf " %s=%q" $k $v | safeHTMLAttr }}{{ end }}{{ end -}}
+>{{ .Text }}<a class="heading-anchor" href="#{{ .Anchor }}" aria-label="Link to this section"></a></h{{ .Level }}>

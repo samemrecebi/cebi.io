@@ -1,0 +1,19 @@
+{{ define "main" }}
+<header>
+  <h1 class="title">{{ .Title }}</h1>
+  {{- with .Description }}
+  <p class="subtitle">{{ . }}</p>
+  {{- end }}
+</header>
+{{ .Content }}
+{{- if eq .Data.Plural "series" }}
+{{- /* A series reads in order: oldest first, numbered. */}}
+<ol class="series-list">
+  {{- range .Pages.ByDate }}
+  <li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>
+  {{- end }}
+</ol>
+{{- else }}
+{{ partial "post-list.html" .Pages }}
+{{- end }}
+{{ end }}

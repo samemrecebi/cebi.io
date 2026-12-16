@@ -1,0 +1,9 @@
+[module]
+  [module.hugoVersion]
+    extended = false
+    min = '0.146.0'
+
+[params]
+  dateform = "Jan 2, 2006"
+  dateformShort = "Jan 2"
+  recentPosts = 10

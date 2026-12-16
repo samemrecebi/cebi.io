@@ -1,0 +1,310 @@
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 2ch;
+}
+
+.site-nav .site-title,
+.site-nav ul a {
+  font-family: 'Alegreya SC', serif;
+  font-variant: all-small-caps;
+  letter-spacing: 0.075em;
+  text-decoration: none;
+}
+
+.site-nav .site-title {
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+
+.site-nav ul {
+  display: flex;
+  gap: 2ch;
+  margin: 0;
+}
+
+.site-nav * + *,
+.site-nav ul li:before {
+  margin-top: 0;
+  content: none;
+}
+
+.site-nav a[aria-current] {
+  text-decoration: underline;
+}
+
+header .meta {
+  margin-top: 0;
+  font-size: .875rem;
+}
+
+.post-list li:before,
+.term-list li:before {
+  content: none;
+  margin: 0;
+}
+
+.post-list li {
+  display: flex;
+  gap: 2ch;
+}
+
+.post-list li > * {
+  margin-top: 0;
+}
+
+.post-list a {
+  flex: 1;
+  text-align: left;
+}
+
+.post-list time {
+  flex: 0 0 7ch;
+  font-variant-numeric: oldstyle-nums tabular-nums;
+}
+
+h2.year {
+  margin-bottom: 0;
+}
+
+.term-list .count {
+  font-size: .875rem;
+}
+
+.term-list .count:before { content: "("; }
+.term-list .count:after { content: ")"; }
+
+.terms {
+  margin-top: calc(var(--line-height) * 2);
+  text-indent: 0;
+}
+
+.site-footer {
+  margin-top: calc(var(--line-height) * 3);
+  font-size: .875rem;
+}
+
+.site-footer p {
+  text-indent: 0;
+}
+
+img[style*="float"] {
+  margin-top: 0;
+}
+
+.post-list.full-date time {
+  flex-basis: 12ch;
+}
+
+pre * + *,
+.highlight * + * {
+  margin-top: 0;
+}
+
+.highlight pre {
+  padding: calc(var(--line-height) / 2) 1ch;
+  border-left: var(--border-thickness) solid var(--text-color);
+}
+
+header .subtitle {
+  line-height: calc(1.5 * var(--line-height));
+}
+
+@media screen and (max-width: 480px) {
+  p {
+    text-align: left;
+    hyphens: auto;
+  }
+}
+
+:root {
+  color-scheme: light dark;
+  --highlight-color: #e5e5e5;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text-color: #e6e1d8;
+    --background-color: #161514;
+    --highlight-color: #2c2a28;
+  }
+
+  img:not([src$=".svg"]) {
+    filter: brightness(.9);
+  }
+}
+
+.post-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 2ch;
+  margin-top: calc(var(--line-height) * 2);
+  padding-top: var(--line-height);
+  border-top: var(--border-thickness) solid var(--text-color);
+  font-size: .875rem;
+}
+
+.post-nav * + * {
+  margin-top: 0;
+}
+
+.post-nav .next {
+  margin-left: auto;
+  text-align: right;
+}
+
+.post-nav .label {
+  display: block;
+  font-family: 'Alegreya SC', serif;
+  font-variant: all-small-caps;
+  letter-spacing: 0.075em;
+}
+
+.terms + .terms {
+  margin-top: 0;
+}
+
+/* Footnote markers. The reset sets vertical-align: baseline everywhere, so
+ * raise them with relative positioning (which also keeps the line height). */
+sup {
+  position: relative;
+  top: -.5em;
+  line-height: 0;
+  font-size: .75rem;
+}
+
+.footnote-ref {
+  text-decoration: none;
+  padding-left: .1ch;
+}
+
+/* Side notes generated from footnotes (see main.js). */
+aside.sidenote {
+  display: none;
+}
+
+.sidenote-item + .sidenote-item {
+  margin-top: calc(var(--line-height) / 2);
+}
+
+.sidenote p {
+  display: inline;
+  margin: 0;
+  text-indent: 0;
+  text-align: left;
+}
+
+.sidenote-number {
+  font-weight: var(--font-weight-medium);
+}
+
+/* A hidden side note between two paragraphs must not break p + p spacing. */
+p + aside.sidenote + p {
+  margin-top: 0;
+  text-indent: 3ch;
+}
+
+/* Same breakpoint upstream uses to move asides into the margin. */
+@media screen and (min-width: 95ch) {
+  aside.sidenote {
+    display: block;
+  }
+
+  .has-sidenotes .footnotes {
+    display: none;
+  }
+}
+
+/* § links next to headings, shown on hover or keyboard focus. The § is drawn
+ * by CSS so it never ends up in summaries, feeds or copied text. */
+.heading-anchor::after {
+  content: "§";
+}
+
+.heading-anchor {
+  margin-left: .75ch;
+  font-family: var(--font-family);
+  font-variant: normal;
+  text-transform: none;
+  letter-spacing: 0;
+  text-decoration: none;
+  opacity: 0;
+  transition: opacity .15s;
+}
+
+:is(h1, h2, h3, h4, h5, h6):hover .heading-anchor,
+.heading-anchor:focus-visible {
+  opacity: .6;
+}
+
+@media (hover: none) {
+  .heading-anchor {
+    opacity: .35;
+  }
+}
+
+/* Series box at the top of a post. */
+details.series summary a {
+  font-style: normal;
+}
+
+details.series ol {
+  margin-bottom: 0;
+}
+
+details.series [aria-current] {
+  font-style: italic;
+}
+
+/* Endnotes (narrow screens / no JS): keep the number on the same line. */
+.footnotes li > p {
+  display: inline;
+  margin: 0;
+  text-indent: 0;
+}
+
+.footnotes li + li {
+  margin-top: calc(var(--line-height) / 2);
+}
+
+.footnote-backref {
+  text-decoration: none;
+}
+
+/* Social links (home page header and footer). */
+ul.social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 2ch;
+  margin: 0;
+}
+
+ul.social li:before {
+  content: none;
+  margin: 0;
+}
+
+ul.social li {
+  margin-top: 0;
+}
+
+ul.social a {
+  font-family: 'Alegreya SC', serif;
+  font-variant: all-small-caps;
+  letter-spacing: 0.075em;
+}
+
+ul.social-home {
+  margin-top: var(--line-height);
+  font-size: 1.125rem;
+}
+
+ul.social-footer {
+  gap: 0 1.5ch;
+}
+
+.site-footer ul.social + p {
+  margin-top: 0;
+}

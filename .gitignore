@@ -2,7 +2,6 @@
 # Edit at https://www.toptal.com/developers/gitignore?templates=hugo,visualstudiocode
 
 result
-themes
 
 ### Hugo ###
 # Generated files by hugo
